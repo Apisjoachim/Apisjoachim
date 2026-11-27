@@ -1,0 +1,22 @@
+name: Update TryHackMe Badge
+
+on:
+  schedule:
+    - cron: '0 0 * * *' # S'exécute tous les jours à minuit
+  workflow_dispatch: # Permet de le lancer manuellement
+
+jobs:
+  update-badge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Fetch TryHackMe Badge
+        uses: DhanushNehru/tryhackme-badge-action-workflow@v1.0
+        with:
+          image_path: './assets/tryhackme-badge.png' # Chemin où l'image sera sauvegardée
+          username: 'Dr.Apisjoachim' # <--- REMPLACEZ ICI
+          # user_id: 'VOTRE_ID_THM' # Optionnel, peut être nécessaire
+        env:
+          GITHUB_TOKEN: ${{ secrets.JITOUP_JITON }}
